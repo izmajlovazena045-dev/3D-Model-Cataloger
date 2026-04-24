@@ -1,0 +1,96 @@
+﻿<Window x:Class="My3DProject.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:My3DProject"
+        mc:Ignorable="d"
+        Title="My3DProject" Height="400" Width="820" MinHeight="350" MinWidth="600">
+    <!-- Основной фон окна #fffffc -->
+    <Grid Background="#fffffc">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Левая панель -->
+        <Grid Background="#fffffc" Grid.Row="0" Grid.Column="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0" Grid.Column="0" Content="Путь поиска 3D моделей" 
+                   Foreground="#000000" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+
+            <TextBox x:Name="FolderInput" IsEnabled="True" Grid.Row="1" 
+                     HorizontalAlignment="Center" Width="200" TextWrapping="Wrap" Text="C:\" 
+                     VerticalAlignment="Center" BorderBrush="#beb7a4" Background="#fffffc" Foreground="#000000"/>
+
+            <!-- Кнопка с акцентным цветом #ff7f11 -->
+            <Button Grid.Row="2" Grid.Column="0" Content="Найти" Click="ScanButton_Click" 
+                    HorizontalAlignment="Center" Margin="0,20,0,20" VerticalAlignment="Top" 
+                    Background="#ff7f11" Foreground="#fffffc" BorderThickness="0" Width="100" Height="30"/>
+
+            <Image x:Name="Image_prew" Grid.Row="3" Margin="50,0,50,0" VerticalAlignment="Top" Source="/ph.png"/>
+        </Grid>
+
+        <!-- Правая панель -->
+        <Grid Background="#fffffc" Grid.Row="0" Grid.Column="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+
+            <ListBox x:Name="FileList" Grid.Row="0" Grid.Column="0" Margin="50,50,50,30" 
+                     MouseDoubleClick="FileList_MouseDoubleClick" SelectionChanged="FileList_SelectionChanged"
+                     Background="#fffffc" BorderBrush="#beb7a4">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <!-- Разделитель #beb7a4 -->
+                        <Border BorderBrush="#beb7a4" BorderThickness="0,0,0,1" Padding="5">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14" Foreground="#000000"/>
+                                    <TextBlock Text="{Binding Path}" Foreground="#beb7a4" FontSize="10"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <!-- Акцент на размере #ff7f11 -->
+                                    <TextBlock Text="{Binding Size}" Foreground="#ff7f11" HorizontalAlignment="Right" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Created}" Foreground="#beb7a4" FontSize="10" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Прогресс-бар в акцентном цвете #ff7f11 -->
+            <ProgressBar x:Name="ScanProgress" Grid.Row="1" Grid.Column="0" Height="5" 
+                         IsIndeterminate="True" Visibility="Collapsed" Margin="50,0,50,35" 
+                         Width="300" Foreground="#ff7f11" Background="#beb7a4" BorderThickness="0"/>
+        </Grid>
+    </Grid>
+</Window>
